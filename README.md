@@ -15,6 +15,8 @@ Keep credentials outside Git. An independent deployment requires its own databas
 
 The app supports Android 8 or later. It opens the hosted site and provides a separate offline counter that stores counts on the device. See [Android build notes](android/README.md) and [release checks](downloads/Testing.md). The [signed APK](downloads/Remembrance24.apk) and [checksum](downloads/SHA256SUMS) are included. The signed F-Droid repository is hosted on the project website. Its signing key and the Android signing key stay private.
 
+![Offline tasbih in English and Bangla, rendered in Android tests](downloads/comparison.png)
+
 ## Developers
 
 [Tanvir Hasan](https://remembrance24.hatchable.site/tanvir-hasan) and [Md. Nazim Uddin](https://remembrance24.hatchable.site/nazim-uddin)

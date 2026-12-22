@@ -1,0 +1,8 @@
+name = "Remembrance24"
+
+[auth]
+enabled = true
+providers = ["email"]
+hosted_login = false
+login_path = "/email-check"
+

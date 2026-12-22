@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="site.hatchable.remembrance24" android:versionCode="2" android:versionName="1.1">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+ <uses-feature android:name="android.hardware.location" android:required="false"/>
+ <application android:label="Remembrance24" android:icon="@mipmap/launcher" android:theme="@style/AppTheme"
+   android:allowBackup="false" android:enableOnBackInvokedCallback="true" android:usesCleartextTraffic="false" android:debuggable="false" android:supportsRtl="true">
+  <activity android:name=".MainActivity" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="true">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity>
+ </application>
+</manifest>

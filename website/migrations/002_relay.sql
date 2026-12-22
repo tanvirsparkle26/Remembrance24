@@ -1,0 +1,1 @@
+INSERT INTO relay_identity (id) VALUES (1) ON CONFLICT (id) DO NOTHING

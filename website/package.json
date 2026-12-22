@@ -1,0 +1,1 @@
+{"name":"remembrance24-web","private":true,"version":"8.0.0","scripts":{"build":"node bundle.cjs"},"devDependencies":{"acorn":"8.19.2","acorn-walk":"8.3.5","esbuild":"0.28.2"}}

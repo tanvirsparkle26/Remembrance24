@@ -449,12 +449,12 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   #section {
-    animation: r24-enter 0.26s cubic-bezier(0.22, 0.72, 0.24, 1);
+    animation: r24-enter 0.15s cubic-bezier(0.22, 0.72, 0.24, 1);
   }
   @keyframes r24-enter {
     0% {
-      opacity: 0.25;
-      transform: translate3d(0, 12px, 0);
+      opacity: 0.72;
+      transform: translate3d(0, 5px, 0);
     }
     100% {
       opacity: 1;
@@ -486,3 +486,9 @@ html:lang(bn) .nav nav{gap:1rem}
 .r-menu-signup{display:none}
 @media(max-width:680px){.r-menu-signup{display:inline-flex}}
 .repo-setup{margin-top:2rem;padding-top:2rem;border-top:1px solid #d4e4dc}.repo-setup h2{margin:0;font-size:1.65rem;color:#064e3b}.repo-setup input{font:14px monospace;width:100%;min-width:0;margin-bottom:1rem;padding:.8rem;border:1px solid #bdd7cb;border-radius:10px;background:#f5faf7;color:#064e3b}.repo-setup .btn{margin-bottom:0}.repo-setup img{display:block;margin:0 auto 1rem;image-rendering:pixelated}
+:where(a,button,summary,label,input,select,[role=button]){touch-action:manipulation}
+button,.btn,.card{transition-duration:90ms}
+button:active,.btn:active,.card:active{transition-duration:0s}
+.r-play:disabled{opacity:1;background:#07573d}
+@media(hover:none){.card:hover{transform:none}.cardhead:active,.nav a:active,.plain:active{background-color:#d9eee4;color:#064e3b}}
+@media(prefers-reduced-motion:reduce){button,.btn,.card{transition:none}}

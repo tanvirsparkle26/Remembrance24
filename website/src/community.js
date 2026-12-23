@@ -87,6 +87,54 @@ window.R24 = {
       playing,
       cache = {},
       generation = 0;
+    // Keep short milestone clips and scheduled alarms on Web Audio.
+    // A manual tap starts the HTML player synchronously, inside the user gesture.
+    const azanUrl="/azan-v13.mp3";
+    let player=null, phase="idle", watchdog;
+    function setPhase(next) {
+      phase=next;
+      window.dispatchEvent(new Event("r24-media"));
+    }
+    function prepareAzan() {
+      if(!player) {
+        player=new Audio();
+        player.preload="auto";
+        player.src=azanUrl;
+      }
+      return player;
+    }
+    function manualAzan(notify) {
+      if(phase!=="idle")return;
+      stop();
+      const id=generation, el=prepareAzan();
+      const current=()=>id===generation&&el===player;
+      function failed() {
+        if(!current())return;
+        stop();
+        player=null;
+        notify(window.R24bn?"আজান চালু হয়নি। ইন্টারনেট ও শব্দের সেটিংস দেখে আবার চেষ্টা করুন।":"Azan could not start. Check your connection and sound settings, then try again.",true);
+      }
+      function waiting() {
+        if(!current())return;
+        setPhase("loading");
+        clearTimeout(watchdog);
+        watchdog=setTimeout(failed,20000);
+      }
+      el.onwaiting=waiting;
+      el.onplaying=()=>{
+        if(!current())return;
+        clearTimeout(watchdog);
+        setPhase("playing");
+      };
+      el.onerror=failed;
+      el.onended=()=>{if(current())stop()};
+      el.onpause=()=>{if(current()&&el.paused)stop()};
+      waiting();
+      try {
+        if(el.error)el.load();
+        el.play().catch(failed);
+      } catch {failed()}
+    }
     function unlock() {
       try {
         audio ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -95,7 +143,7 @@ window.R24 = {
     }
     function buffer(file) {
       if (!cache[file])
-        cache[file] = fetch("/" + file + ".mp3")
+        cache[file] = fetch(file==="azan"?azanUrl:"/" + file + ".mp3")
           .then((r) => r.arrayBuffer())
           .then((b) => audio.decodeAudioData(b))
           .catch((err) => {
@@ -106,7 +154,14 @@ window.R24 = {
     }
     function stop() {
       generation++;
-      window.dispatchEvent(new Event("r24-stop"));
+      clearTimeout(watchdog);
+      if(player && phase!=="idle"){
+        player.onplaying=player.onwaiting=player.onerror=player.onpause=player.onended=null;
+        player.pause();
+        try{player.currentTime=0}catch{}
+      }
+      if(phase!=="idle")setPhase("idle");
+
       if (playing) {
         for (const s of playing)
           try {
@@ -118,6 +173,7 @@ window.R24 = {
     async function play(parts) {
       unlock();
       if (!audio) throw Error("Audio unavailable");
+      if(phase!=="idle")return;
       const requestID = ++generation;
       const buffers = await Promise.all(parts.map(([id]) => buffer(id)));
       if (generation !== requestID) return;
@@ -135,7 +191,7 @@ window.R24 = {
         gain.gain.setValueAtTime(1, at + len - 0.035);
         gain.gain.linearRampToValueAtTime(0, at + len);
         if (parts[0][0] === "azan") {
-          window.dispatchEvent(new Event("r24-play"));
+          setPhase("playing");
           s.onended = () => {
             if (playing?.includes(s)) stop();
           };
@@ -333,19 +389,18 @@ window.R24 = {
           osc.stop(t + 0.8);
         }
     }
+    function useMedia() {
+      const [status,set]=state(phase);
+      effect(()=>{
+        const sync=()=>set(phase);
+        window.addEventListener("r24-media",sync);
+        sync();
+        return ()=>window.removeEventListener("r24-media",sync);
+      },[]);
+      return status;
+    }
     function Clock({ ctx }) {
-      const user = ctx.s?.user,
-        [active, setActive] = state(false);
-      effect(() => {
-        const start = () => setActive(true),
-          end = () => setActive(false);
-        window.addEventListener("r24-play", start);
-        window.addEventListener("r24-stop", end);
-        return () => {
-          window.removeEventListener("r24-play", start);
-          window.removeEventListener("r24-stop", end);
-        };
-      }, []);
+      const user=ctx.s?.user, active=useMedia()!=="idle";
       effect(() => {
         if (!user) return;
         const fired = {};
@@ -444,6 +499,8 @@ window.R24 = {
       setTimeout(() => URL.revokeObjectURL(a.href), 15000);
     }
     function Prayer({ ctx }) {
+      const status=useMedia();
+      effect(()=>{if(!navigator.connection?.saveData)prepareAzan()},[]);
       const user = ctx.s.user,
         [p, set] = state(() => prefs(user)),
         [now, tick] = state(Date.now());
@@ -579,14 +636,14 @@ window.R24 = {
             div(
               "actions wrap",
               btn(
-                "Play Azan",
-                () =>
-                  play([["azan"]]).catch(() =>
-                    ctx.notify("Please allow audio playback.", true),
-                  ),
-                "",
+                status==="idle"?"Play Azan":status==="loading"?
+                  (window.R24bn?"আজান লোড হচ্ছে…":"Loading Azan…"):
+                  (window.R24bn?"আজান চলছে":"Playing Azan"),
+                () => manualAzan(ctx.notify),
+                "r-play",
+                {disabled:status!=="idle","aria-live":"polite","aria-busy":status==="loading"},
               ),
-              btn("Stop audio", stop),
+              btn("Stop audio", stop,"outline",{disabled:status==="idle"}),
             ),
             user &&
               h(
@@ -1345,7 +1402,7 @@ window.R24 = {
             },
             "Download Android app",
           ),
-          div("small", "Version 1.2 · Android 8 or later"),
+          div("small", "Version 1.3 · Android 8 or later"),
           h(
             "p",
             null,

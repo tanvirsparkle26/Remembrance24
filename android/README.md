@@ -1,6 +1,6 @@
-# Remembrance24 for Android 1.2
+# Remembrance24 for Android 1.3
 
-Package site.hatchable.remembrance24, version code 3. Supports Android 8 and later, targeting API 36. The site opens at https://remembrance24.hatchable.site in a restricted WebView. Use the language control on the site or the one beside Offline tasbih. Language changes persist on the device. Keep Android System WebView current.
+Package site.hatchable.remembrance24, version code 4. Supports Android 8 and later, targeting API 36. The site opens at https://remembrance24.hatchable.site in a restricted WebView. Use the language control on the site or the one beside Offline tasbih. Language changes persist on the device. Keep Android System WebView current.
 
 The separate offline tasbih stores counts in private preferences. Guest website counts stay in the WebView profile. Neither contributes to member totals. Location is optional for nearby mosques. Web reminders depend on foreground playback and permissions.
 

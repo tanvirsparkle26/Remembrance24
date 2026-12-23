@@ -186,7 +186,7 @@ window.R24 = {
           btn(
             "Listen",
             () =>
-              play(samples[g.category === "darood" ? "darood" : "zikr"]).catch(
+              play(g.category === "darood" ? samples.darood : g.id==="zikr-50k" ? samples.zikr.slice(0,1) : samples.zikr).catch(
                 () => ctx.notify("Audio unavailable.", true),
               ),
             "plain",
@@ -1345,7 +1345,7 @@ window.R24 = {
             },
             "Download Android app",
           ),
-          div("small", "Version 1.1 · Android 8 or later"),
+          div("small", "Version 1.2 · Android 8 or later"),
           h(
             "p",
             null,

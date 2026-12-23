@@ -319,7 +319,7 @@ Report a concern|সমস্যা জানান
 Remembrance24 for Android|অ্যান্ড্রয়েডের জন্য Remembrance24
 Join your communities, check prayer times or use a private tasbih counter offline.|কমিউনিটিতে যোগ দিন, নামাজের সময় দেখুন অথবা অফলাইনে ব্যক্তিগত তাসবিহ গুনুন।
 Download Android app|অ্যান্ড্রয়েড অ্যাপ ডাউনলোড
-Version 1.1 · Android 8 or later|সংস্করণ ১.১ · অ্যান্ড্রয়েড ৮ বা পরবর্তী সংস্করণ
+Version 1.2 · Android 8 or later|সংস্করণ ১.২ · অ্যান্ড্রয়েড ৮ বা পরবর্তী সংস্করণ
 Direct download from Remembrance24. Open the signed APK to install. If Android asks, allow installation from your browser for this install, then turn the setting off again.|Remembrance24 থেকে সরাসরি ডাউনলোড। ইনস্টল করতে স্বাক্ষরযুক্ত APK খুলুন। প্রয়োজন হলে শুধু এই ইনস্টলের জন্য ব্রাউজারকে অনুমতি দিন, তারপর অনুমতি বন্ধ করুন।
 About Remembrance24|Remembrance24 সম্পর্কে
 Our shared purpose is to remember Allah together. Four communities take part in daily Darood Sharif and Zikr challenges. Choose a goal, recite at your own pace and tap once per recitation.|আমাদের উদ্দেশ্য একসঙ্গে আল্লাহকে স্মরণ করা। চারটি কমিউনিটি প্রতিদিন দরুদ শরিফ ও জিকিরের চ্যালেঞ্জে অংশ নেয়। লক্ষ্য বেছে নিন, নিজের গতিতে পড়ুন এবং প্রতিবার পাঠের পর একবার চাপুন।

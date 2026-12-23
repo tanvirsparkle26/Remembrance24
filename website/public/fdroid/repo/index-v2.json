@@ -15,13 +15,13 @@
         "size": 18567
       }
     },
-    "timestamp": 1797967461000
+    "timestamp": 1798005181000
   },
   "packages": {
     "site.hatchable.remembrance24": {
       "metadata": {
         "added": 1797967461000,
-        "lastUpdated": 1797967461000,
+        "lastUpdated": 1798005181000,
         "license": "Unknown",
         "name": {
           "en-US": "Remembrance24"
@@ -45,16 +45,16 @@
         "webSite": "https://remembrance24.hatchable.site/android"
       },
       "versions": {
-        "1740cb25d221c073fa027cebd18f03a3deb04a92cbc560d13adabbae982e913b": {
-          "added": 1797967461000,
+        "727c3818d8a8b6bd987ffe76d05cc9df7f4d7a71776f02dc0c996d2e9d000559": {
+          "added": 1798005181000,
           "file": {
-            "name": "/site.hatchable.remembrance24_2.apk",
-            "sha256": "1740cb25d221c073fa027cebd18f03a3deb04a92cbc560d13adabbae982e913b",
+            "name": "/site.hatchable.remembrance24_3.apk",
+            "sha256": "727c3818d8a8b6bd987ffe76d05cc9df7f4d7a71776f02dc0c996d2e9d000559",
             "size": 21044
           },
           "manifest": {
-            "versionName": "1.1",
-            "versionCode": 2,
+            "versionName": "1.2",
+            "versionCode": 3,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 36

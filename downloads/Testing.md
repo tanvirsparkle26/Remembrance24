@@ -1,6 +1,6 @@
-# Remembrance24 1.1 testing notes
+# Remembrance24 1.2 testing notes
 
-The direct download from https://remembrance24.hatchable.site/Remembrance24.apk matched the signed local APK byte for byte. The release uses package site.hatchable.remembrance24, version code 2 and the same signing certificate as the version 1.0 direct download.
+The direct download from https://remembrance24.hatchable.site/Remembrance24.apk matched the signed local APK byte for byte. The release uses package site.hatchable.remembrance24, version code 2 and the same signing certificate as the version 1.1 direct download.
 
 ## Passed
 
@@ -9,7 +9,7 @@ The direct download from https://remembrance24.hatchable.site/Remembrance24.apk 
 - The hosted backend rejected the old mobile code actions and denied unauthenticated admin access and posting. The server retains historical data.
 - The Android activity passed 17 automated test runs in Robolectric, including repeated checks across Android 8, 11, 14 and 15. Coverage included offline counting, preserving 33 as ৩৩ after a language change and reopening, reset confirmation and cancellation, failed-page fallback, back navigation, restricted origins, file access, content access and mixed content.
 - The two Android views in comparison.png are renders of the app’s native offline counter under Robolectric on Android 14. They show the interface in English and Bangla. They are simulated previews.
-- The signed Android App Bundle passed bundletool validation and JAR signature verification. The signing certificate is self-signed. Bundletool generated APKs for Android 8 and Android 16 arm64 configurations using English and Bangla locale preferences. Both passed apksigner verification.
+- The 1.2 bundle passed bundletool validation and JAR signature verification. The 1.2 APK and F-Droid download matched the signed build. Both Zikr readings and the portfolio link were checked online.
 
 ## Outstanding checks
 

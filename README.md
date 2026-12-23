@@ -11,7 +11,7 @@ Remembrance24 brings people together for daily Darood Sharif and dhikr. Join a c
 
 Keep credentials outside Git. An independent deployment requires its own database, hosted email configuration, trusted origins, service URL and shared relay secret. Configure the Worker binding and migrations before connecting the frontend. GitHub Pages alone cannot run these server endpoints.
 
-## Android 1.1
+## Android 1.2
 
 The app supports Android 8 or later. It opens the hosted site and provides a separate offline counter that stores counts on the device. See [Android build notes](android/README.md) and [release checks](downloads/Testing.md). The [signed APK](downloads/Remembrance24.apk) and [checksum](downloads/SHA256SUMS) are included. The signed F-Droid repository is hosted on the project website. Its signing key and the Android signing key stay private.
 
@@ -19,4 +19,4 @@ The app supports Android 8 or later. It opens the hosted site and provides a sep
 
 ## Developers
 
-[Tanvir Hasan](https://remembrance24.hatchable.site/tanvir-hasan) and [Md. Nazim Uddin](https://remembrance24.hatchable.site/nazim-uddin)
+[Tanvir Hasan](https://tanvir-hasan.tanvir-hasan-5133.chatgpt.site/) and [Md. Nazim Uddin](https://remembrance24.hatchable.site/nazim-uddin)

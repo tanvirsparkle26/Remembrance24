@@ -1,3 +1,4 @@
+import { currentReading } from "lib/reading.js";
 import { auth, db, events } from "hatchable";
 
 import { social } from "lib/social.js";
@@ -145,7 +146,7 @@ export default async function (req, res) {
     } catch {}
   }
   return res.status(result.status).json(
-    reply.result ||
+    currentReading(reply.result) ||
       (reply.error ? { error: reply.error } : null) || {
         error: "The community service could not accept this request.",
       },

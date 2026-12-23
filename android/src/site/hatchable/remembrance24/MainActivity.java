@@ -136,7 +136,7 @@ public final class MainActivity extends Activity {
         TextView title=label(tr("Offline tasbih","অফলাইন তাসবিহ"),33);
         title.setTypeface(Typeface.SERIF,Typeface.BOLD); v.addView(title);
         state=label(tr("Private counter · This device only","ব্যক্তিগত গণনা · কেবল এই ডিভাইসে"),15);v.addView(state);
-        v.addView(label("سُبْحَانَ ٱللَّٰهِ",32));
+        v.addView(label("لَا إِلَٰهَ إِلَّا اللَّهُ",32));
         count=label(number(pref.getLong("count",0)),48);
         count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         v.addView(count);
@@ -181,7 +181,7 @@ public final class MainActivity extends Activity {
         s.setAllowUniversalAccessFromFileURLs(false);s.setAllowFileAccessFromFileURLs(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
-        s.setUserAgentString(s.getUserAgentString()+" Remembrance24Android/1.1");
+        s.setUserAgentString(s.getUserAgentString()+" Remembrance24Android/1.2");
         CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req){

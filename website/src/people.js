@@ -2,7 +2,7 @@
       return btn(window.R24bn?"English":"বাংলা",()=>window.R24switch(window.R24bn?"en":"bn"),"lang-toggle",{lang:window.R24bn?"en":"bn","aria-label":window.R24bn?"Switch to English":"বাংলায় দেখুন"})
     }
     function Credits(){
-      return h("small",{className:"r-credit"},window.R24bn?"নির্মাণে ":"Developed by ",link("/tanvir-hasan","Tanvir Hasan"),window.R24bn?" ও ":" & ",link("/nazim-uddin","Md. Nazim Uddin"))
+      return h("small",{className:"r-credit"},window.R24bn?"নির্মাণে ":"Developed by ",link("https://tanvir-hasan.tanvir-hasan-5133.chatgpt.site/","Tanvir Hasan"),window.R24bn?" ও ":" & ",link("/nazim-uddin","Md. Nazim Uddin"))
     }
     function Profile({person}){
       const b=window.R24bn,t=person==="T",name=t?"Tanvir Hasan":"Md. Nazim Uddin";
@@ -14,7 +14,7 @@
        t&&div("bio-tags",... (b?["সফটওয়্যার উন্নয়ন","এআই বট","এআই এজেন্ট"]:["Software development","AI bots","AI agents"]).map(x=>h("span",{key:x},x))),
        h("h2",null,b?"নির্বাচিত প্রকল্প":"Featured project"),
        div("bio-project",h("img",{src:"/mark.svg",width:50,height:52,alt:""}),div("",link("/","Remembrance24 ↗"),h("p",null,b?"দৈনিক দরুদ শরিফ ও জিকির, নামাজের সময়সূচি এবং কমিউনিটির জন্য বাংলা ও ইংরেজিতে ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপ।":"A bilingual website and Android app for daily Darood Sharif and Zikr, prayer times and community discussions."))),
-       link(t?"/nazim-uddin":"/tanvir-hasan",(t?"Md. Nazim Uddin":"Tanvir Hasan")+" →")))
+       link(t?"/nazim-uddin":"https://tanvir-hasan.tanvir-hasan-5133.chatgpt.site/",(t?"Md. Nazim Uddin":"Tanvir Hasan")+" →")))
     }
     function DeleteHelp({ctx}){
       const bn=window.R24bn;

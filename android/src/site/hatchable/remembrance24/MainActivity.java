@@ -181,9 +181,20 @@ public final class MainActivity extends Activity {
         s.setAllowUniversalAccessFromFileURLs(false);s.setAllowFileAccessFromFileURLs(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
-        s.setUserAgentString(s.getUserAgentString()+" Remembrance24Android/1.2");
+        s.setUserAgentString(s.getUserAgentString()+" Remembrance24Android/1.3");
         CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         web.setWebViewClient(new WebViewClient(){
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){
+                if(!"GET".equals(req.getMethod()) || !(ORIGIN+"/azan-v13.mp3").equals(req.getUrl().toString())) return null;
+                try{
+                    java.io.InputStream in=getAssets().open("azan-v13.mp3");
+                    java.util.Map<String,String> headers=new java.util.HashMap<>();
+                    headers.put("Content-Length",Integer.toString(in.available()));
+                    headers.put("Content-Type","audio/mpeg");
+                    headers.put("Accept-Ranges","none");
+                    return new WebResourceResponse("audio/mpeg",null,200,"OK",headers,in);
+                }catch(java.io.IOException missing){return null;}
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req){
                 Uri u=req.getUrl();
                 if(trusted(u))return false;
